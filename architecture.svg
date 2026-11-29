@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <style>
+      .zt{font-size:15px;font-weight:700;letter-spacing:.06em;fill:#344054}
+      .zs{font-size:12px;fill:#667085}
+      .bt{font-size:16px;font-weight:700;fill:#101828}
+      .bs{font-size:12.5px;fill:#475467}
+      .lb{font-size:12px;fill:#344054;font-weight:600}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:.08em}
+      .built{fill:#ffffff;stroke:#16a34a;stroke-width:2}
+      .plan{fill:#ffffff;stroke:#98a2b3;stroke-width:1.6;stroke-dasharray:6 4}
+      .box{fill:#ffffff;stroke:#d0d5dd;stroke-width:1.5}
+      .flow{fill:none;stroke:#475467;stroke-width:2;marker-end:url(#a)}
+      .out{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#ab)}
+      .man{fill:none;stroke:#475467;stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1500" height="960" fill="#f8fafc"/>
+  <text x="30" y="44" font-size="24" font-weight="800" fill="#101828">LINE Defect Collector — Overview</text>
+  <text x="30" y="66" class="zs">Collect every message → find the defects → report defects only</text>
+
+  <!-- Zone: factory -->
+  <rect x="30" y="85" width="260" height="790" rx="14" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="50" y="114" class="zt">FACTORY</text>
+  <text x="50" y="132" class="zs">One LINE group per department</text>
+  <rect x="55" y="155" width="210" height="64" rx="10" class="box"/><text x="73" y="182" class="bt">Weaving group</text><text x="73" y="202" class="bs">~190 msgs/day · 140 photos</text>
+  <rect x="55" y="235" width="210" height="64" rx="10" class="box"/><text x="73" y="262" class="bt">Net weaving group</text><text x="73" y="282" class="bs">~310 msgs/day · 270 photos</text>
+  <rect x="55" y="315" width="210" height="64" rx="10" class="box"/><text x="73" y="342" class="bt">Other departments</text><text x="73" y="362" class="bs">added one at a time</text>
+  <rect x="55" y="445" width="210" height="64" rx="10" class="box"/><text x="73" y="472" class="bt">Chat export (.txt)</text><text x="73" y="492" class="bs">history before the bot joined</text>
+  <text x="50" y="780" class="zs">Optional habit: start a defect</text>
+  <text x="50" y="798" class="zs">message with #ปัญหา</text>
+  <text x="50" y="830" class="zs">The bot never replies in chat.</text>
+
+  <!-- Zone: internet -->
+  <rect x="320" y="85" width="290" height="790" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="340" y="114" class="zt">INTERNET</text>
+  <text x="340" y="132" class="zs">External services</text>
+  <rect x="345" y="155" width="245" height="100" rx="10" class="box"/>
+  <text x="363" y="184" class="bt">LINE Platform</text><text x="363" y="205" class="bs">pushes each message</text><text x="363" y="223" class="bs">to the webhook</text><text x="363" y="241" class="bs">deletes photos after a while</text>
+  <rect x="345" y="305" width="245" height="100" rx="10" class="box" style="stroke:#f59e0b;stroke-width:2"/>
+  <text x="363" y="334" class="bt">Public tunnel</text><text x="363" y="355" class="bs">Cloudflare or Tailscale Funnel</text><text x="363" y="373" class="bs">only public entry (/webhook)</text><text x="363" y="391" class="bs">no firewall ports opened</text>
+  <rect x="345" y="560" width="245" height="110" rx="10" class="plan"/>
+  <text x="363" y="590" class="bt">Claude API</text><text x="363" y="611" class="bs">only defect candidates</text><text x="363" y="629" class="bs">≈10 messages/day</text><text x="363" y="647" class="bs">≈ $1 per month or less</text>
+
+  <!-- Zone: server -->
+  <rect x="630" y="85" width="550" height="790" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="8 6" stroke-width="1.5"/>
+  <text x="650" y="114" class="zt">WINDOWS SERVER (ON-PREMISES)</text>
+  <text x="650" y="132" class="zs">Everything here stays private</text>
+
+  <rect x="660" y="155" width="250" height="110" rx="10" class="built"/>
+  <text x="676" y="174" class="tag" fill="#16a34a">STAGE 1 · BUILT</text>
+  <text x="676" y="196" class="bt">main.py — live collector</text>
+  <text x="676" y="216" class="bs">saves every message as sent</text>
+  <text x="676" y="234" class="bs">downloads photos immediately</text>
+  <text x="676" y="252" class="bs">groups + senders, no duplicates</text>
+
+  <rect x="930" y="155" width="220" height="95" rx="10" class="built"/>
+  <text x="946" y="174" class="tag" fill="#16a34a">STAGE 1 · BUILT</text>
+  <text x="946" y="196" class="bt">Export importer</text>
+  <text x="946" y="216" class="bs">import_line_export.py</text>
+  <text x="946" y="234" class="bs">loads chat history (.txt)</text>
+
+  <rect x="660" y="320" width="140" height="140" rx="10" class="box"/>
+  <text x="676" y="350" class="bt">Photos</text>
+  <text x="676" y="371" class="bs">by date</text>
+  <text x="676" y="395" class="bs">separate disk</text>
+  <text x="676" y="413" class="bs">or NAS</text>
+  <text x="676" y="440" class="bs">~410 / day</text>
+
+  <rect x="820" y="320" width="330" height="140" rx="10" class="box"/>
+  <text x="838" y="350" class="bt">SQL Server — raw messages</text>
+  <text x="838" y="374" class="bs">line_groups (→ department)</text>
+  <text x="838" y="392" class="bs">line_users (sender names)</text>
+  <text x="838" y="410" class="bs">line_raw_messages (live + imported)</text>
+  <text x="838" y="440" class="bs">everything kept, unchanged</text>
+
+  <rect x="660" y="520" width="490" height="150" rx="10" class="plan"/>
+  <text x="676" y="540" class="tag" fill="#667085">STAGE 2 · PLANNED</text>
+  <text x="676" y="562" class="bt">Defect finder (scheduled job)</text>
+  <text x="676" y="586" class="bs">1. Rule filter: defect words + #ปัญหา tag. Broad, so nothing is missed.</text>
+  <text x="676" y="606" class="bs">2. AI confirms it is a real defect and extracts the fields.</text>
+  <text x="676" y="626" class="bs">3. Links photos: same sender, within a few minutes.</text>
+  <text x="676" y="652" class="bs">Fields: time · shift · machine · defect · length · gauge · face · cause · weaver</text>
+
+  <rect x="660" y="720" width="260" height="120" rx="10" class="plan"/>
+  <text x="676" y="740" class="tag" fill="#667085">STAGE 2 · PLANNED</text>
+  <text x="676" y="762" class="bt">SQL Server — defects</text>
+  <text x="676" y="784" class="bs">one row per defect</text>
+  <text x="676" y="802" class="bs">+ photos + source message</text>
+  <text x="676" y="820" class="bs">confirmed list from management</text>
+
+  <rect x="940" y="720" width="210" height="120" rx="10" class="plan"/>
+  <text x="956" y="740" class="tag" fill="#667085">STAGE 3 · PLANNED</text>
+  <text x="956" y="762" class="bt">Daily defect report</text>
+  <text x="956" y="784" class="bs">cut-off at shift change</text>
+  <text x="956" y="802" class="bs">(e.g. 06:00, not midnight)</text>
+  <text x="956" y="820" class="bs">by department + machine</text>
+
+  <!-- Zone: outputs -->
+  <rect x="1210" y="85" width="260" height="790" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="1230" y="114" class="zt">OUTPUTS</text>
+  <text x="1230" y="132" class="zs">Defects only</text>
+  <rect x="1235" y="640" width="210" height="90" rx="10" class="plan"/>
+  <text x="1253" y="670" class="bt">Email → management</text><text x="1253" y="691" class="bs">defect summary</text><text x="1253" y="709" class="bs">+ Excel + photo links</text>
+  <rect x="1235" y="760" width="210" height="90" rx="10" class="plan"/>
+  <text x="1253" y="790" class="bt">Power BI</text><text x="1253" y="811" class="bs">defects next to the</text><text x="1253" y="829" class="bs">existing waste data</text>
+
+  <!-- flows -->
+  <path d="M265,187 C305,187 315,198 343,198" class="flow"/>
+  <path d="M265,267 C310,267 310,208 343,208" class="flow"/>
+  <path d="M265,347 C315,347 315,220 343,222" class="flow"/>
+  <path d="M467,255 L467,303" class="flow"/>
+  <path d="M590,355 C628,355 630,215 658,215" class="flow"/>
+  <path d="M658,170 C630,170 620,178 592,178" class="out"/>
+  <text x="592" y="148" class="lb" fill="#2563eb" text-anchor="end">fetches photos, names</text>
+
+  <path d="M265,477 C295,477 300,495 330,495 L1165,495 L1165,200 L1152,200" class="man"/>
+  <text x="350" y="487" class="lb">copy .txt to the server, run once</text>
+
+  <path d="M730,265 L730,318" class="flow"/>
+  <path d="M860,265 L860,318" class="flow"/>
+  <path d="M1040,250 L1040,318" class="flow"/>
+  <path d="M985,460 L985,518" class="flow"/>
+  <text x="995" y="485" class="lb" style="paint-order:stroke;stroke:#f0fdf4;stroke-width:4px">new messages</text>
+  <path d="M658,600 C630,600 620,612 592,612" class="out"/>
+  <path d="M790,670 L790,718" class="flow"/>
+  <path d="M920,780 L938,780" class="flow"/>
+  <path d="M1150,770 C1190,770 1195,690 1233,690" class="out"/>
+  <text x="1158" y="715" class="lb" fill="#2563eb">email</text>
+  <path d="M790,840 L790,866 L1200,866 L1200,805 L1233,805" class="flow"/>
+  <text x="1000" y="860" class="lb" style="paint-order:stroke;stroke:#f0fdf4;stroke-width:4px">Power BI reads the defects table</text>
+
+  <!-- legend -->
+  <g transform="translate(30,900)">
+    <rect x="0" y="0" width="34" height="20" rx="4" class="built"/><text x="44" y="15" class="bs">built (stage 1)</text>
+    <rect x="160" y="0" width="34" height="20" rx="4" class="plan"/><text x="204" y="15" class="bs">planned</text>
+    <path d="M300,10 L350,10" class="flow"/><text x="360" y="15" class="bs">data flow</text>
+    <path d="M460,10 L510,10" class="out"/><text x="520" y="15" class="bs">outbound call from the server</text>
+    <path d="M740,10 L790,10" class="man"/><text x="800" y="15" class="bs">manual step</text>
+    <rect x="910" y="0" width="22" height="20" rx="4" fill="#fff" stroke="#f59e0b" stroke-width="2"/><text x="942" y="15" class="bs">only public entry point</text>
+    <text x="0" y="45" class="bs">Volumes from the 14-day samples of two groups (Oct 27 – Nov 9). Raw messages are never changed, so stage 2 can always re-run on the full history.</text>
+  </g>
+</svg>
